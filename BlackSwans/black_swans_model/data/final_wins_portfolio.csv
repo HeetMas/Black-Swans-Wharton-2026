@@ -1,0 +1,17 @@
+ticker,name,sector,amount_usd_rescaled_to_300k,pct_of_portfolio
+AME,AMETEK Inc.,Industrials,19232,6.41
+COIN,Coinbase Global (Class A),Financials,15391,5.13
+DIS,Walt Disney Co.,Comm. Svcs.,23032,7.68
+EMR,Emerson Electric Co.,Industrials,21914,7.3
+FFIV,F5 Inc.,Info. Tech.,14524,4.84
+GOOG,Alphabet Inc. (Class C),Comm. Svcs.,15920,5.31
+GRMN,Garmin Ltd.,Cons. Disc.,20459,6.82
+JNJ,Johnson & Johnson,Health Care,22370,7.46
+META,Meta Platforms (Class A),Comm. Svcs.,17105,5.7
+MSFT,Microsoft Corporation,Info. Tech.,20936,6.98
+NVDA,NVIDIA Corporation,Info. Tech.,16860,5.62
+PG,Procter & Gamble Co.,Cons. Staples,22841,7.61
+RMD,ResMed Inc.,Health Care,21988,7.33
+UHS,Universal Health Services,Health Care,23141,7.71
+ULTA,Ulta Beauty Inc.,Cons. Disc.,24100,8.03
+N/A,Cash,Cash,187,0.06

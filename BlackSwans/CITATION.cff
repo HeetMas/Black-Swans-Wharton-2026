@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this model or its saved results, please cite this repository."
+title: "Black Swans: Investment Screener, Backtests and Revised Funding Model"
+authors:
+  - name: "Black Swans"
+type: software
+abstract: "Student competition model containing the original screener and historical backtests, revised Monte Carlo funding simulations, a Treasury reserve ladder, saved results and verification notes."
+keywords:
+  - investment simulation
+  - Monte Carlo
+  - Treasury reserve ladder
+  - historical backtesting

@@ -1,0 +1,40 @@
+BLACK SWANS — CALCULATION AND EVIDENCE AUDIT, 5 DECEMBER 2026
+Scope: current Polished report, supplied WInS exports, saved historical equity curves, original and revised simulation code. Verdict: checked numerical results reproduce; full source-data and investment-implementation certification remains incomplete.
+
+HOLDINGS AND ALLOCATION
+Pass: normalized holding amounts total $300,000 and displayed weights total 100.00%. WInS position values sum to $288,751.85; with $180.34 cash, total is $288,932.19. The normalization is presentation only. Technology-linked five-stock weight is 28.447827%, correctly shown as 28.45%. Original normalized cash rounds to $187. All fifteen buys are dated September 30, 2026 in the transaction export. Initial positions were approximate, not exact, equal weights.
+
+BACKTEST EVIDENCE
+Independently recalculated CAGR, annualized daily-return volatility and maximum drawdown from every one of the twelve saved equity curves. No discrepancies with the saved summary at tolerance 1e-9. Mean strategy CAGR 14.7641278%, volatility 19.6714201%, maximum drawdown -39.1754258%; mean SPY CAGR 13.5063920%, maximum drawdown -33.7172622%. The report's rounded 14.8%, 19.7%, -39.2%, 13.5%, -33.7% are correct. SPY volatility 17.2%, 9/12 outperforming runs, and 9.4%–18.1% return range reproduce.
+These checks validate the saved curves' statistics, not that every historical stock selection and price is correct. The raw SEC/pricing cache and dated selection logs are not supplied. Survivorship bias, zero trading costs, overlapping evaluation windows and possible parameter-selection bias remain. The separate equal-weight comparison mentioned in the reflection is a team-supplied claim, not independently reproduced here.
+
+TREASURY LADDER
+The supplied algorithm produces $408,169.8536; rounded row costs sum to $408,170. Independent annual cash-flow checks confirm $50,000 in each modeled payment year, using the stated reinvestment assumption and unrounded fractional face amounts. The 2033 cash payment is $50,000.
+Zero waiting-cash interest: $413,379.7170. One-point valuation-curve decrease: $423,813.3397. Both round correctly in the report.
+Official Treasury November 30, 2026 table corroborates the supplied curve inputs (6-month 4.50%, 1-year 4.64%, 2-year 4.74%, 3-year 4.74%, 5-year 4.76%, 7-year 4.83%, 10-year 4.93%, 20-year 5.35%) and 1-month 4.28% rate:
+https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve
+Limitations: par yields are used as approximate individual-bond valuation yields; fractional face amounts, simplified day counts and reinvestment at a constant rate are assumed. All bond identities, minimum denominations and WInS availability still need confirmation. These are not executable bond quotes. A reproducible cash-flow schedule does not establish that the stated securities can actually be bought as modeled.
+
+SIMULATION AND FIGURE
+A separately written scalar-path implementation matches all 10,000 vectorized base-case terminal values within $0.000001. Same seed, same annual draws, same timing. Focused checks also pass for contribution timing, nonnegative balances, no reserve overpurchase, gift/buffer conservation, zero gift when underfunded, and secured-reserve protection.
+All saved scenario and conditional-range results reproduce exactly. Chart uses the same strategy paths: median and 10/25/75/90 percentiles, with the reserve-cost reference line. The 2028 contribution is included before that year's return. No WInS return enters the projections.
+Base reserve funded: 97.66%; median gift $367,772.26; 10th-percentile gift $172,962.42; median retained balance $64,900.99. Shortfall frequency 2.34%; conditional median shortfall $43,934.88.
+Probability gift reaches $255,000: 79.83%; exceeds $600,000: 19.98%; lies within both endpoints: 59.85%. These are distinct events and depend on the stated top-up policy.
+Beginning-2031 median total assets: $701,328.98; secured share before that year's purchases: 81.27%.
+Scenario funded percentages reproduce: lower-return 95.90%; higher-return 98.92%; SPY 98.21%; 8% growth stress 91.02%; specified 2030 crash 81.46%; isolated higher-reserve-cost sensitivity 97.12%.
+The report's conditional 2031 ranges and interval coverage reproduce. They explicitly assume an already secured reserve, not an all-equity portfolio.
+
+OTHER ARITHMETIC
+$255,000 gift using the entire surplus requires $663,169.85 total; preserving the initial 15% buffer requires $708,169.85. Both displayed thresholds are correct.
+$368,000 / (1.025^7) = $309,585.61, correctly rounded to approximately $310,000 in 2026 dollars.
+
+INTERPRETATION LIMITS
+The simulation volatility is a log-return dispersion parameter informed by historical simple-return volatility; these are not identical statistical objects. The report explicitly identifies the return equation. Annual returns are independent lognormal draws, not observed future outcomes. A 10,000-path estimate also has sampling error: for example, the base funded probability has approximate Monte Carlo standard error 0.15 percentage points, distinct from much larger model uncertainty.
+The 4.82% reserve accumulation rate is an assumption; the ladder calculation does not independently validate future accumulation at that rate. The lower-yield stress changes liability cost but leaves accumulation fixed, as disclosed in the report.
+The shortfall stresses fail the team's 95% target. Mathematical consistency cannot convert those failures into guaranteed funding. No outside financing is counted toward the ten required payments.
+
+RESULT
+No new numerical corrections to the current Polished report were required by the checks above. Do not describe the entire evidence base as independently verified or mistake reproduced scenario probabilities for a guarantee. Remaining source and implementation limitations must be resolved or retained explicitly before submission.
+
+MODEL PACKAGE CLEANUP
+Removed an unused stale $408,278 reserve constant from revised_model/config.py and corrected comments describing the 4.82% assumption and total-assets early-lock trigger. The simulation already derives the correct $408,169.8536 cost directly; these corrections do not alter results. Refreshed the ZIP. The separate audit.py requires the full Wharton workspace and saved backtest curves, so is not included in the standalone simulation ZIP.

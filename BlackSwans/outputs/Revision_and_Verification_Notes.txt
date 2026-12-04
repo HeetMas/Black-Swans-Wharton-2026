@@ -1,0 +1,35 @@
+BLACK SWANS — REVISION AND VERIFICATION NOTE
+
+Deliverables: revised editable DOCX and review PDF; separate revised model package.
+Original report, submitted IPS, trading notes and original model are unchanged.
+
+WHAT CHANGED
+- Balanced the report into 11 pages before a separate references page: title 1; portfolio implementation 2; integrated recommendation and reflection 8.
+- Rebuilt holdings and analytical tables, timeline, simulation figure, and conditional co-sponsor communication. Removed repeated descriptions and misleading certainty.
+- Retained legitimate outside funding for additional facility costs and needs beyond Laura's commitment. Removed reliance on outside funding to close 2041–2042 payment deficits.
+- Recomputed all revised simulation figures using the ladder cost of $408,169.85 instead of the separately hard-coded $408,278.
+- Applied early purchases to outstanding reserve requirements, preventing an early purchase from duplicating an already purchased half. The trigger now uses total assets, consistent with the report's funded-ratio description. This explicitly changes the original code's equity-only trigger once bonds exist.
+- Applied the facility top-up to reported gift distributions and measured the remaining buffer. A top-up can exhaust the buffer.
+- Distinguished the chance of reaching a lower endpoint from the chance of falling inside a range. Current base coverage of $255k–$600k is 59.85%.
+- Replaced the separate all-equity 2031 median with the full strategy result (about $701k). Conditional examples explicitly assume a secured reserve; they are not forecasts.
+- Used the saved 17.2% SPY volatility and corrected benchmark comparisons.
+- Added 8% growth and specified 2030 crash stresses, which fail the team's 95% threshold. Retained the IPS rather than silently optimizing a new strategy.
+
+CHECKS PERFORMED
+- Original Monte Carlo and ladder scripts executed; saved backtest summary reproduced. No historical SEC/Yahoo download or full backtest rerun was performed.
+- Revised simulation rerun with 10,000 paths and seed 11; assertions check nonnegative balances and no overfunded purchases.
+- Separate checks confirm $50k coupon/principal cash-flow matching for every modeled 2034–2042 payment, deterministic reruns, initial contributions, reserve protection in secured scenarios and weaker stress outcomes.
+- WInS normalized amounts total $300,000. Long-term modeling excludes WInS gains/losses.
+- Final export: 12 pages including references, approximately 205 KB. All pages visually inspected. One-inch margins, bottom-left page numbers; DOCX specifies 12-point Times New Roman and double-spaced body text; tables/figure notes single-spaced.
+
+BEFORE SUBMISSION
+1. FONT: the PDF embeds WineTimesNewRoman, the locally available compatible font. Genuine Microsoft Times New Roman is not installed. For strict font compliance, open the DOCX on a machine with genuine Times New Roman, re-export to PDF and recheck page counts/layout. The raster figure also uses the local compatible font; regenerate from the editable chart builder if exact figure-font identity is required.
+2. Treasury yield-curve values, bond identities/availability in WInS, historical source data, and the original equal-weight comparison have not been independently verified. The ladder uses fractional face amounts, approximate day-count pricing and par yields as bond valuation yields; it is illustrative, not a trade-ready ladder. Confirm these inputs before relying on exact reserve values.
+3. The lower-yield scenario isolates reserve-cost sensitivity while retaining the accumulation yield. It is not a complete rate-process stress. The original zero-cash-interest ladder sensitivity was reproduced.
+4. No model claim guarantees future funding. Base results exceed the 95% threshold but adverse stresses do not. Review whether the team's recommendation and risk acceptance are adequately supported.
+5. Team members must confirm the reflection, model choices and AI-use disclosure. No new personal experiences were invented, but the revised analysis changes the implications discussed.
+6. Official school documentation was not present among the inspected files. Supply it separately as required. Nothing has been uploaded or submitted.
+
+REPRODUCING THE REVISION
+The model ZIP contains analysis.py, reserve_ladder.py, config.py, checks.py and results.json. Requires Python and NumPy. Run analysis.py to regenerate results.json; run checks.py for accounting/scenario checks. Original screener/backtests remain in the supplied black_swans_model folder.
+The task-local document/figure builder is work/revision/build.py; its runtime dependencies are python-docx, ReportLab and NumPy. It uses the original report for holdings and reference text.

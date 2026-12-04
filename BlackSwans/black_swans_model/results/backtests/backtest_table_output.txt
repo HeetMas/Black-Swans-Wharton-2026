@@ -1,0 +1,6 @@
+Runs: 12 start dates, 2013-10-01 to 2014-09-02, ending 2026-11-05
+CAGR        average 14.8%  weakest 9.4%  strongest 18.1%  SPY 13.5%
+Volatility  average 19.7%  lowest 18.1%  highest 21.1%  SPY 17.2%
+Max drawdown average -39.2%  best -32.4%  worst -44.8%  SPY -33.7%
+Runs that beat the S&P 500: 9 of 12
+Conservative case = (average + weakest) / 2 = 12.1%

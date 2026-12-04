@@ -1,0 +1,22 @@
+Reserve cost $408,278 at 4.82%; 10,000 paths, seed 11
+
+Table 6 - funding probability and facility contribution
+  conservative (12.1%)     funded 95.9% | facility 10th $91k, median $309k, 90th $661k | P(>= $255k) 71.1% | P(> $600k) 13.2%
+  base (14.8%)             funded 97.7% | facility 10th $147k, median $368k, 90th $781k | P(>= $255k) 79.8% | P(> $600k) 20.0%
+  optimistic (18.1%)       funded 98.9% | facility 10th $202k, median $447k, 90th $955k | P(>= $255k) 88.6% | P(> $600k) 30.9%
+  S&P 500 index (13.5%)    funded 98.2% | facility 10th $148k, median $333k, 90th $652k | P(>= $255k) 78.1% | P(> $600k) 13.0%
+  average funded probability of the three cases: 97.5%
+
+Base case details
+  portfolio before reserve (2033): 10th $581k, median $841k, 90th $1,327k
+  median kept as 15% buffer: $65k
+  co-sponsor rule today: low end $254k (20th pct of surplus), high end $599k (80th pct of 85% of surplus)
+  portfolio needed for $255k: $663,278
+  shortfall paths: 2.3%, median gap $44k, 90th pct $120k
+
+Median portfolio at the start of 2031 (base): $753k
+Table 7 - range from an actual 2031 value (rounded to $5,000)
+  $550,000: $175,000 - $305,000
+  $650,000: $280,000 - $445,000
+  $750,000: $385,000 - $585,000
+  $900,000: $540,000 - $800,000
